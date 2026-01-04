@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Job Application Tracker</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <div class="container">
+    <h1>Job Application Tracker</h1>
+    
+    <div class="section">
+      <label for="companyName">Company Name:</label>
+      <input type="text" id="companyName" placeholder="Company name will be auto-filled from page">
+    </div>
+
+    <div class="section">
+      <label for="jobTitle">Job Title:</label>
+      <input type="text" id="jobTitle" placeholder="Enter job title">
+    </div>
+
+    <div class="section">
+      <label for="jobDescription">Job Description:</label>
+      <textarea id="jobDescription" rows="6" placeholder="Job description will be auto-filled from page"></textarea>
+      <button id="extractBtn" class="btn-secondary">Extract from Page</button>
+    </div>
+
+    <div class="section">
+      <label for="resumeUpload">Resume:</label>
+      <input type="file" id="resumeUpload" accept=".pdf,.doc,.docx">
+      <div id="resumeStatus" class="file-status"></div>
+    </div>
+
+    <div class="section">
+      <label for="coverLetterUpload">Cover Letter:</label>
+      <input type="file" id="coverLetterUpload" accept=".pdf,.doc,.docx">
+      <div id="coverLetterStatus" class="file-status"></div>
+    </div>
+
+    <div class="section">
+      <label for="sheetId">Google Sheet ID:</label>
+      <input type="text" id="sheetId" placeholder="Will be created automatically on authentication" readonly>
+      <small>Created automatically when you authenticate</small>
+    </div>
+
+    <div class="section">
+      <button id="saveBtn" class="btn-primary">Save to Google Sheet</button>
+      <button id="authBtn" class="btn-secondary">Authenticate & Setup</button>
+    </div>
+
+    <div id="status" class="status-message"></div>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>
+
