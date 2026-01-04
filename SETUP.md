@@ -44,16 +44,16 @@ CLIENT_ID=xxxxxx-xxxxx.apps.googleusercontent.com
 5. Select the `QuickAPPLYScript` folder
 6. Extension should appear in your toolbar
 
-## Step 5: First Use & Setup
+## Step 5: Authentication & Setup
 
 1. Navigate to a job posting page
 2. Click the extension icon in your Chrome toolbar
-3. Click **"Authenticate & Setup"** (first time only)
+3. Click **"Authenticate & Setup"** (every time you want to use the extension)
 4. Grant permissions for Google Drive and Google Sheets
 5. The extension will automatically:
-   - Create a Google Sheet named "Job Application Tracker"
-   - Create a "Job Tracker" folder in your Google Drive
-   - Store the Sheet ID for future use
+   - Search for existing JobTracker sheets in your Google Drive
+   - Use the first found JobTracker sheet, or create a new one named "JobTracker-{randomID}"
+   - Create a "Job Tracker" folder in your Google Drive (if it doesn't exist)
 
 ## Step 6: Track Your First Application
 
@@ -66,7 +66,15 @@ CLIENT_ID=xxxxxx-xxxxx.apps.googleusercontent.com
 4. Upload your resume and/or cover letter files (optional)
 5. Click **"Save to Google Sheet"**
 
-Your files will be saved to `Job Tracker/[Company Name]/` and all information will be logged to the sheet!
+Your files will be saved to `Job Tracker/[Company Name]/` and all information will be logged to the JobTracker sheet!
+
+## New Features
+
+- **Dynamic Sheet Discovery**: Always finds your latest JobTracker sheet automatically
+- **Status Tracking**: 8th column with dropdown for tracking application progress
+- **Professional Formatting**: Text wrapping for descriptions, proper column widths
+- **Trash Recovery**: Automatically handles deleted sheets and creates new ones
+- **Session-Based**: No persistent storage - fresh discovery every time
 
 ## Troubleshooting
 
@@ -91,9 +99,10 @@ Your files will be saved to `Job Tracker/[Company Name]/` and all information wi
 - Ensure you granted Drive permissions during authentication
 
 ### "Failed to save to sheet"
-- Verify Sheet ID is correct
+- The extension automatically finds JobTracker sheets - try re-authenticating
+- If your sheet was accidentally deleted or trashed, the extension will create a new one
 - Ensure Google Sheets API is enabled
-- Make sure the sheet is accessible (not restricted)
+- Make sure the JobTracker sheet is accessible (not restricted)
 
 ### Extension not appearing
 - Check that all files are in the correct folder

@@ -4,11 +4,14 @@ A Chrome extension that helps you track job applications by extracting job descr
 
 ## Features
 
-- **Automatic Setup**: Creates Google Sheet and Drive folder automatically on first authentication
+- **Dynamic Sheet Discovery**: Automatically finds existing JobTracker sheets or creates new ones with unique IDs
+- **Session-Based Operation**: No persistent storage - always discovers sheets fresh via API
 - **Smart Extraction**: Automatically extracts company name, job title, and description from job posting pages
 - **Organized File Storage**: Files are organized by company in `Job Tracker/[Company Name]/` folders
 - **File Upload**: Upload resume and cover letter files to Google Drive with automatic organization
-- **Google Sheets Integration**: Automatically logs all information to a formatted Google Sheet
+- **Enhanced Google Sheets**: 8-column tracking with status dropdown (applied, waitlist, interview, offer, rejected)
+- **Professional Formatting**: Text wrapping for descriptions, clipped links, and optimized column widths
+- **Trash-Aware**: Automatically handles trashed sheets and creates new ones seamlessly
 - **Pure Text Extraction**: Filters HTML and extracts only clean text content
 - **Easy Tracking**: Keep track of all your job applications in one place
 
@@ -46,15 +49,16 @@ CLIENT_ID=xxxxxx-xxxxx.apps.googleusercontent.com
 
 ## How to Use
 
-### First Time Setup
+### Every Time Setup
 
 1. Click the extension icon in your Chrome toolbar
 2. Click **"Authenticate & Setup"**
 3. Grant permissions for Google Drive and Google Sheets
 4. The extension will automatically:
-   - Create a Google Sheet named "Job Application Tracker"
-   - Create a "Job Tracker" folder in your Google Drive
-   - Store the Sheet ID for future use
+   - Search for existing JobTracker sheets via Google Drive API
+   - Use the first found JobTracker sheet, or create a new one named "JobTracker-{randomID}"
+   - Create a "Job Tracker" folder in your Google Drive (if it doesn't exist)
+   - Set up the sheet for current session use
 
 ### Tracking Job Applications
 
@@ -70,27 +74,38 @@ CLIENT_ID=xxxxxx-xxxxx.apps.googleusercontent.com
 The extension will:
 - Upload your files to Google Drive in `Job Tracker/[Company Name]/` folder
 - Create shareable links for your files
-- Add a new row to your Google Sheet with:
+- Add a new row to your JobTracker sheet with:
   - Date
   - Company Name
   - Job Title
-  - Job Description
-  - Resume Link
-  - Cover Letter Link
-  - Job URL
+  - Job Description (text wrapped)
+  - Resume Link (text clipped)
+  - Cover Letter Link (text clipped)
+  - Job URL (text clipped)
+  - Status (dropdown: applied, waitlist, interview, offer, rejected)
 
 ## Google Sheet Format
 
-The extension automatically creates a formatted header row with:
-- Date
-- Company Name
-- Job Title
-- Job Description
-- Resume Link
-- Cover Letter Link
-- Job URL
+The extension automatically creates a professionally formatted JobTracker sheet with:
 
-The header row is formatted with a blue background and white bold text.
+**Header Row** (blue background, white bold text):
+- Date (100px width)
+- Company Name (150px width)
+- Job Title (200px width)
+- Job Description (300px width, text wrapped)
+- Resume Link (200px width, text clipped)
+- Cover Letter Link (200px width, text clipped)
+- Job URL (250px width, text clipped)
+- Status (120px width, dropdown validation)
+
+**Status Column Features:**
+- Dropdown menu with 5 options: `applied`, `waitlist`, `interview`, `offer`, `rejected`
+- Automatically set to "applied" for new entries
+- Users can manually update status to track application progress
+
+**Sheet Naming:**
+- New sheets are named `JobTracker-{randomID}` (e.g., `JobTracker-A7B3X9`)
+- Existing sheets are discovered automatically via Google Drive API
 
 ## File Organization
 
@@ -112,9 +127,8 @@ Each company gets its own subfolder, making it easy to find files for specific a
 
 The extension requires the following permissions:
 - `activeTab`: To access the current page and extract job information
-- `storage`: To save your Google Sheet ID
 - `identity`: To authenticate with Google services
-- Google APIs: To upload files and write to sheets
+- Google APIs: To upload files, manage sheets, and search for existing JobTracker sheets
 
 ## Troubleshooting
 
@@ -145,7 +159,10 @@ To modify the extension:
 
 ## Notes
 
-- **Automatic Setup**: Google Sheet and Drive folder are created automatically on first authentication
+- **Dynamic Discovery**: Extension searches for existing JobTracker sheets on every authentication (no persistent storage)
+- **Trash Handling**: Automatically detects trashed sheets and creates new ones seamlessly
+- **Professional Formatting**: Job descriptions wrap properly, links are clipped to prevent overflow
+- **Status Tracking**: Built-in dropdown for tracking application status through the hiring pipeline
 - **Company Organization**: Files are organized by company name in subfolders
 - **File Sharing**: Files are made publicly viewable (anyone with the link can view)
 - **Smart Extraction**: Uses multiple regex patterns to extract company name, job title, and description
