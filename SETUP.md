@@ -20,12 +20,14 @@
 
 1. Create a `.env` file in the project root
 2. Add your Client ID: `CLIENT_ID=your-client-id.apps.googleusercontent.com`
-3. Run: `node update-from-env.js` (this will automatically update manifest.json with your CLIENT_ID from .env)
+3. Run: `node update-from-env.js` (this will create manifest.json from manifest.template.json with your CLIENT_ID)
 
 **Note:** Make sure your `.env` file has the format:
 ```
 CLIENT_ID=xxxxxx-xxxxx.apps.googleusercontent.com
 ```
+
+**Security Note:** The `manifest.json` file is now generated from `manifest.template.json` and ignored by git to prevent committing your CLIENT_ID to version control.
 
 ## Step 3: Add Extension ID to Google Cloud
 

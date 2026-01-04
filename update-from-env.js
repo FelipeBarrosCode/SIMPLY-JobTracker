@@ -22,14 +22,22 @@ if (!clientIdMatch || !clientIdMatch[1].trim()) {
 
 const clientId = clientIdMatch[1].trim();
 
-// Read and update manifest.json
+// Read manifest.template.json as text and replace placeholder
+const templatePath = path.join(__dirname, 'manifest.template.json');
 const manifestPath = path.join(__dirname, 'manifest.json');
-const manifest = JSON.parse(fs.readFileSync(manifestPath, 'utf8'));
 
-manifest.oauth2.client_id = clientId;
+if (!fs.existsSync(templatePath)) {
+  console.error('❌ manifest.template.json not found!');
+  console.log('💡 The template file should be committed to version control');
+  process.exit(1);
+}
+
+let manifestContent = fs.readFileSync(templatePath, 'utf8');
+
+manifestContent = manifestContent.replace('{{CLIENT_ID}}', clientId);
 
 // Write updated manifest
-fs.writeFileSync(manifestPath, JSON.stringify(manifest, null, 2) + '\n');
+fs.writeFileSync(manifestPath, manifestContent);
 
 console.log('✅ Successfully updated manifest.json with CLIENT_ID from .env');
 console.log('📝 CLIENT_ID:', clientId);
